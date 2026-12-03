@@ -1,0 +1,41 @@
+# Render hosts both workspaces. MongoDB is hosted separately on Atlas.
+services:
+  - type: web
+    name: profitlens-api-bw
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build -w @profitlens/api
+    startCommand: npm start -w @profitlens/api
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: WEB_ORIGIN
+        sync: false
+      - key: DEMO_ENABLED
+        value: "true"
+      - key: DEMO_MAX_WORKSPACES
+        value: "100"
+  - type: web
+    name: profitlens-web-bw
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build -w @profitlens/web
+    startCommand: npm start -w @profitlens/web -- --port $PORT
+    healthCheckPath: /
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: production
+      - key: API_INTERNAL_URL
+        sync: false

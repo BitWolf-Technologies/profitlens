@@ -1,0 +1,42 @@
+{
+  "name": "profitlens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "format": "prettier --write apps scripts tests docs *.json *.ts *.mjs *.md *.yaml .github/workflows/*.yml",
+    "dev": "concurrently -k -n api,web \"npm run dev -w @profitlens/api\" \"npm run dev -w @profitlens/web\"",
+    "demo": "tsx scripts/demo.ts",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint apps scripts tests --max-warnings 0",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:seed": "npm run db:seed -w @profitlens/api",
+    "db:migrate": "npm run db:migrate -w @profitlens/api",
+    "db:cleanup": "npm run db:cleanup -w @profitlens/api",
+    "validate:deployment": "node scripts/validate-deployment.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.57.0",
+    "@types/supertest": "^6.0.3",
+    "ajv": "^8.20.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "mongodb-memory-server": "^10.3.0",
+    "prettier": "^3.10.1",
+    "supertest": "^7.1.4",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^4.0.14",
+    "yaml": "^2.9.1"
+  }
+}

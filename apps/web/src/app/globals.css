@@ -1,0 +1,249 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-brand: var(--brand-text);
+  --color-forest-50: #f7fee7;
+  --color-forest-100: #ecfccb;
+  --color-forest-200: #d9f99d;
+  --color-forest-300: #bef264;
+  --color-forest-400: #84cc16;
+  --color-forest-500: #15803d;
+  --color-forest-600: #15803d;
+  --color-forest-700: #14532d;
+  --color-olive-100: #eef6df;
+  --color-olive-200: #dce9c8;
+  --color-olive-300: #bacda3;
+  --color-olive-400: #83966f;
+  --color-olive-500: #5c7048;
+  --color-olive-700: #35552a;
+  --color-olive-800: #25421f;
+  --color-olive-950: #0b1d08;
+}
+:root {
+  --primary: #15803d;
+  --secondary: #14532d;
+  --accent: #84cc16;
+  --brand-text: #15803d;
+  --surface: #fff;
+  --background: #f7fee7;
+  --muted: #eef6df;
+  --border: #dce9c8;
+  --ink: #1a2e05;
+  --subtle: #526742;
+  --chart-grid: #e5edda;
+  --chart-revenue: #15803d;
+  --chart-cost: #14532d;
+  --chart-cash: #84cc16;
+}
+.dark {
+  --surface: #132719;
+  --background: #09170d;
+  --muted: #1b3322;
+  --border: #304b2d;
+  --ink: #f2f9e8;
+  --subtle: #aec19b;
+  --brand-text: #bef264;
+  --chart-grid: #304b2d;
+  --chart-revenue: #84cc16;
+  --chart-cost: #b3c89e;
+  --chart-cash: #4ade80;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+button:not(:disabled),
+select {
+  cursor: pointer;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 9px 12px;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px #84cc1626;
+}
+input[type="checkbox"] {
+  width: 17px;
+  min-height: 17px;
+  accent-color: var(--primary);
+}
+input[type="date"] {
+  color-scheme: light;
+}
+.dark input[type="date"] {
+  color-scheme: dark;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+th {
+  font-size: 10px;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--subtle);
+  padding: 13px 18px;
+  background: var(--background);
+  white-space: nowrap;
+}
+td {
+  padding: 16px 18px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+tbody tr:hover {
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  box-shadow: 0 2px 3px #1a2e0504;
+}
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+.scrollbar::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #bacda3;
+  border-radius: 5px;
+}
+.fade-in {
+  animation: appear 0.22s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.5;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.recharts-default-tooltip {
+  border-radius: 7px !important;
+  font-size: 12px;
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+.recharts-tooltip-label {
+  color: var(--ink) !important;
+}
+.recharts-text {
+  font-size: 10px;
+  fill: var(--subtle);
+}
+.recharts-legend-item-text {
+  color: var(--ink) !important;
+}
+/* These areas stay Deep Forest in both modes, with readable pale text. */
+.forest-shell {
+  color: #d9e8c6;
+  --brand-text: #84cc16;
+}
+.forest-shell .text-olive-400,
+.forest-shell .text-olive-500 {
+  color: #c5d6b1;
+}
+.forest-shell .border-olive-700\/60,
+.forest-shell .border-olive-700\/70 {
+  border-color: #ffffff26;
+}
+.login-card {
+  --surface: #fff;
+  --ink: #1a2e05;
+  --subtle: #526742;
+  --border: #dce9c8;
+  --brand-text: #15803d;
+  background: #f7fee7;
+  color: #1a2e05;
+}
+.forest-shell .login-card .text-olive-400,
+.forest-shell .login-card .text-olive-500 {
+  color: #526742;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .panel {
+    break-inside: avoid;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}
