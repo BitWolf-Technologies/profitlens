@@ -1,5 +1,16 @@
 # Development progress
 
+## Public deployment — 3 December 2026
+
+- Application: https://profitlens-web-bw.onrender.com
+- API readiness: https://profitlens-api-bw.onrender.com/api/health
+- Repository: https://github.com/BitWolf-Technologies/profitlens
+- Atlas project: https://cloud.mongodb.com/v2/6b1147785ec89d95ce50146f#/clusters
+- Render frontend and API are live on free Singapore services, backed by an Atlas M0 Singapore replica set.
+- GitHub Actions passed on deployed application commit 7c2743c. Local release lint/type checks and all 36 unit/API tests passed.
+- Four live Playwright desktop/mobile workflows passed. Additional live checks passed for HTTPS Secure/HttpOnly/SameSite cookies, anonymous access denial, CSRF, employee restrictions, visitor isolation and isolated reset.
+- Initial API start raced Atlas allowlist provisioning; redeployment after allowlist activation resolved the connection failure. No recent API error-level logs were returned after successful deployment.
+
 ## Extension hydration warning — 1 December 2026
 
 - Added documented body-level hydration-warning suppression for attributes injected by browser extensions before React starts. Descendant hydration diagnostics remain active.
@@ -39,7 +50,7 @@
 
 ## Remaining
 
-- Account-specific cloud publication and remote smoke checks; no cloud resources modified.
+- No remaining publication work for this release. Ongoing maintenance: monitor free-tier capacity and expiry cleanup.
 
 ## Discovered issues
 
@@ -68,8 +79,8 @@
 - Current completion certificate, not a historical recognition ledger; conservative budget-floor forecast; no tax/FX/refund/leave model.
 - Invoice creation form captures one item; API supports multiple.
 - Single-process rate limits and best-effort concurrent workspace cap.
-- Chromium tested; hosted CI, cloud smoke, load and penetration tests not executed.
+- Chromium desktop/mobile, hosted CI and live smoke checks passed; load and penetration tests were not performed.
 
 ## Deployment status
 
-- Local application and deployment configuration verified; Git initialized with no remote/push. Vercel, Render, Atlas and GitHub Actions instructions supplied. Public deployment not performed.
+- Public frontend/API deployed to Render; database deployed to Atlas; source pushed to GitHub. See public deployment section above.

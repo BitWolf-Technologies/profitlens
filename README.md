@@ -1,5 +1,16 @@
 # ProfitLens
 
+## Public deployment — 3 December 2026
+
+- Application: https://profitlens-web-bw.onrender.com
+- API readiness: https://profitlens-api-bw.onrender.com/api/health
+- Repository: https://github.com/BitWolf-Technologies/profitlens
+- Atlas project: https://cloud.mongodb.com/v2/6b1147785ec89d95ce50146f#/clusters
+- Render frontend and API are live on free Singapore services, backed by an Atlas M0 Singapore replica set.
+- GitHub Actions passed on deployed application commit 7c2743c. Local release lint/type checks and all 36 unit/API tests passed.
+- Four live Playwright desktop/mobile workflows passed. Additional live checks passed for HTTPS Secure/HttpOnly/SameSite cookies, anonymous access denial, CSRF, employee restrictions, visitor isolation and isolated reset.
+- Initial API start raced Atlas allowlist provisioning; redeployment after allowlist activation resolved the connection failure. No recent API error-level logs were returned after successful deployment.
+
 **Project profitability & operations intelligence.** A complete fictional service-business demonstration developed by **BIT-WOLF**, branded as ProfitLens for Northstar Studio.
 
 Next.js App Router · React · TypeScript · Tailwind · shadcn-style Radix UI primitives · TanStack Query/Table · React Hook Form/Zod · Recharts · Express · Mongoose · MongoDB replica set. The mandatory MongoDB stack takes precedence over the conflicting PostgreSQL/Prisma line in the project brief. No mobile application, payment integration or queue infrastructure is introduced.
@@ -121,6 +132,6 @@ TanStack Query owns remote state. Role switches clear cached data before loading
 
 ## Deployment and operational scope
 
-Use **Vercel** for `apps/web`, **Render** for the Express workspace using `render.yaml`, and **MongoDB Atlas** for the database. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) covers environment wiring, CI, network access, release checks, backup and recovery. No cloud account has been modified as part of the local build.
+The published deployment uses **Render** for both `apps/web` and the Express API, and **MongoDB Atlas** for the database. Vercel remains an optional frontend alternative. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) covers environment wiring, CI, network access, release checks, backup and recovery. The public deployment was verified on 3 December 2026.
 
 Known limits: current completion certificate rather than an historical revenue ledger; no tax/FX/leave/refunds; conservative budget-floor forecasting; one API instance for in-process rate limits; best-effort concurrent workspace capacity; generated receipts and simulated payments; no file uploads or external email/SMS/payment connections. CSV reporting is implemented, PDF reports are not part of this build. Public fictional records expire; this is an isolated portfolio demonstration, not an ERP with a real-company onboarding/admin flow.

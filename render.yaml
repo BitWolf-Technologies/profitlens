@@ -2,12 +2,13 @@
 services:
   - type: web
     name: profitlens-api-bw
+    region: singapore
     runtime: node
     plan: free
     buildCommand: npm ci --include=dev && npm run build -w @profitlens/api
     startCommand: npm start -w @profitlens/api
     healthCheckPath: /api/health
-    autoDeployTrigger: checksPass
+    autoDeployTrigger: commit
     envVars:
       - key: NODE_VERSION
         value: 22.22.0
@@ -31,7 +32,7 @@ services:
     buildCommand: npm ci --include=dev && npm run build -w @profitlens/web
     startCommand: npm start -w @profitlens/web -- --port $PORT
     healthCheckPath: /
-    autoDeployTrigger: checksPass
+    autoDeployTrigger: commit
     envVars:
       - key: NODE_VERSION
         value: 22.22.0

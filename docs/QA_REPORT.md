@@ -1,5 +1,16 @@
 # Verification report
 
+## Public deployment — 3 December 2026
+
+- Application: https://profitlens-web-bw.onrender.com
+- API readiness: https://profitlens-api-bw.onrender.com/api/health
+- Repository: https://github.com/BitWolf-Technologies/profitlens
+- Atlas project: https://cloud.mongodb.com/v2/6b1147785ec89d95ce50146f#/clusters
+- Render frontend and API are live on free Singapore services, backed by an Atlas M0 Singapore replica set.
+- GitHub Actions passed on deployed application commit 7c2743c. Local release lint/type checks and all 36 unit/API tests passed.
+- Four live Playwright desktop/mobile workflows passed. Additional live checks passed for HTTPS Secure/HttpOnly/SameSite cookies, anonymous access denial, CSRF, employee restrictions, visitor isolation and isolated reset.
+- Initial API start raced Atlas allowlist provisioning; redeployment after allowlist activation resolved the connection failure. No recent API error-level logs were returned after successful deployment.
+
 Verified locally on **30 November 2026** with Node 26.13.0, npm 11.20.0, MongoDB 7.0.24 replica sets, Next.js 16.4.6 / React 19.3.1, Mongoose 8.24.11, Vitest 4.1.12 and Playwright Chromium. CI targets Node 22; hosted CI has not been observed in this local session.
 
 ## Automated checks

@@ -72,6 +72,9 @@ test("visitor creates and collects an invoice, logs time and approves as manager
   await page
     .getByRole("button", { name: /^Project manager Project delivery/ })
     .click();
+  await expect(
+    page.getByRole("dialog", { name: "Explore a different perspective" }),
+  ).not.toBeVisible();
   await page.goto("/timesheets");
   await page
     .getByRole("textbox", { name: "Search work descriptions…" })
