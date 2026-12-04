@@ -1,5 +1,9 @@
 # Development progress
 
+## Browser favicon — 4 December 2026
+
+- Added a scalable ProfitLens focus-mark tab icon in the established lime and forest palette, using Next.js App Router icon metadata conventions.
+
 ## Public deployment — 3 December 2026
 
 - Application: https://profitlens-web-bw.onrender.com
